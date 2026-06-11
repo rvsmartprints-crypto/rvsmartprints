@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RV Smart Prints</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0A0A0A;
+    color: white;
+    scroll-behavior: smooth;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    color: #D4AF37;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #D4AF37;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    background: linear-gradient(to right, #000, #1a1a1a);
+}
+
+.hero h2 {
+    font-size: 42px;
+}
+
+.btn {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    cursor: pointer;
+    background: #D4AF37;
+    color: black;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* Sections */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #D4AF37;
+}
+
+/* Services */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* Form */
+form {
+    max-width: 400px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+/* Map */
+iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    margin-top: 20px;
+}
+
+/* WhatsApp Button */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>RV Smart Prints</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Your One-Stop Print & Service Center</h2>
+    <p>Xerox | Lamination | PVC Cards | Govt Services</p>
+    <button class="btn" onclick="callNow()">Call Now</button>
+    <button class="btn" onclick="scrollToContact()">Enquiry</button>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="grid">
+
+        <div class="card">
+            <h3>Printing</h3>
+            <p>Xerox, Printout, Lamination, Spiral Binding, PVC Cards</p>
+        </div>
+
+        <div class="card">
+            <h3>Government</h3>
+            <p>PAN, Aadhaar, Passport, Driving Licence, Exams</p>
+        </div>
+
+        <div class="card">
+            <h3>Certificates</h3>
+            <p>Birth, Death, Other Certificates</p>
+        </div>
+
+        <div class="card">
+            <h3>Other</h3>
+            <p>MSME, Trade Licence, EB Bill, Property Tax</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <p>No 55/1, P.H. Road, Maduravoyal, Chennai - 600095</p>
+    <p>📞 91761 48357</p>
+    <p>📧 rvsmartprints@gmail.com</p>
+
+    <!-- Form -->
+    <form onsubmit="sendWhatsApp(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="text" id="phone" placeholder="Phone Number" required>
+        <textarea id="message" placeholder="Your Service Request"></textarea>
+        <button class="btn" type="submit">Send Enquiry</button>
+    </form>
+
+    <!-- Map -->
+    <iframe src="https://maps.app.goo.gl/Pk9LdH9LHsxtTXcR6&output=embed"></iframe>
+</section>
+
+<footer>
+    © 2026 RV Smart Prints
+</footer>
+
+<!-- WhatsApp Floating -->
+<a class="whatsapp" href="https://wa.me/9176148357" target="_blank">💬</a>
+
+<script>
+function callNow() {
+    window.location.href = "tel:9176148357";
+}
+
+function scrollToContact() {
+    document.getElementById("contact").scrollIntoView();
+}
+
+function sendWhatsApp(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let message = document.getElementById("message").value;
+
+    let url = "https://wa.me/919176148357?text="
+        + "Name: " + name + "%0A"
+        + "Phone: " + phone + "%0A"
+        + "Service: " + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
